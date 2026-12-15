@@ -1,41 +1,43 @@
-## Q1. Match each DORA metric to its definition (deployment frequency, lead time for changes, change failure rate, time to restore / MTTR).
+# DevOps Quiz: DORA Metrics and CALMS
 
-# deployment frequency :
-The time needed for a team to deploy a project.
+## Q1. Match each DORA metric to its definition
 
-# lead time for changes :
-The time needed by the team to apply the changes after a review.
-
-# change failure rate :
-The ratio between the changes and the riskes of making a mistake associated to it.
-
-# time to restore (MTTR) :
-Time needed for a team to repair issues.
+- **Deployment frequency:** How often a team deploys changes to production.
+- **Lead time for changes:** The time from committing a change to deploying it in production.
+- **Change failure rate:** The percentage of production deployments that cause a failure and require intervention, such as a rollback or hotfix.
+- **Time to restore (MTTR):** The average time it takes to restore service after a failure.
 
 ## Q2. A team deploys once a quarter. Which metric is poor?
-the deployment frequency metric is poor
 
-## Q3. You shorten the time between merging a PR and shipping it to production. Which metric improves?
-The lead time for change metric
+**Deployment frequency** is low: the team deploys only four times a year.
 
-## Q4. 1 deployment out of 4 causes an incident. Which metric is this, and is a high value good or bad?
-It's the change failure rate metric, and a high value is a bad thing, it must be low.
+## Q3. What improves when the time from merging a PR to shipping it decreases?
 
-## Q5. What does the acronym CALMS stand for?
-CALMS stands for Culture, Automation, Leaning, Measurement and Sharing.
+**Lead time for changes** improves because the time between merge and deployment is part of the total time from commit to production.
 
-## Q6. True or false: "elite" teams deploy less often but in bigger batches. Justify your answer.
-True, because before each deployment, the team verify in details that everything works perfectly. They take the time to make a good work so the deployment are also often very clean.
+## Q4. One in four deployments causes an incident. Which metric is this?
+
+The **change failure rate** is **25%**. A higher rate is worse because it means a larger share of deployments causes failures.
+
+## Q5. What does CALMS stand for?
+
+**Culture, Automation, Lean, Measurement, and Sharing.**
+
+## Q6. Do elite teams deploy less often but in bigger batches?
+
+**False.** High-performing teams tend to deploy more often and in smaller batches. Smaller changes are easier to test and roll back if something goes wrong.
 
 ## Q7. Which practice improves MTTR the most?
 
-(a) more manual approval steps
-# (b) monitoring and alerting plus automated rollback
-(c) batching deployments once a month
+**(b) Monitoring and alerting plus automated rollback.** Monitoring and alerts help teams detect failures sooner, and automated rollback can restore service faster.
 
-## Q8. Among the 4 DORA metrics, which measure throughput and which measure stability?
-The deployment frequency and the lead time for changes measures throughput.
-The change failure rate and the time to restore measures stability.
+## Q8. Which metrics measure throughput and which measure stability?
 
-## Q9. Why do we run blameless post-mortems?
-Because you can make a good analysis only after the work is complete to have all elements necessary to read it well.
+In the original four-metric model:
+
+- **Throughput:** Deployment frequency and lead time for changes.
+- **Stability:** Change failure rate and time to restore.
+
+## Q9. Why do we run blameless postmortems?
+
+We run them to understand what contributed to an incident without blaming individuals. The goal is to agree on concrete actions that reduce the chance or impact of similar incidents.
